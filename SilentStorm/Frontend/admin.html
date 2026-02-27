@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SilentStorm | Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="styles.css?v=20260226-1" />
+</head>
+
+<body class="admin-command">
+  <div class="command-shell">
+    <aside class="command-sidebar">
+      <h2 class="command-brand"><i class="bi bi-trash3"></i> SilentStorm</h2>
+      <p class="command-sub">Admin Panel</p>
+      <nav class="command-nav">
+        <a href="admin-map.html">Map</a>
+        <a href="admin-workers.html">Workers</a>
+        <a href="admin-tasks.html">Tasks</a>
+        <a href="admin-remove-bin.html">Remove Bin</a>
+        <a href="admin-zones.html">Zones</a>
+        <a href="admin-stats.html">Statistics</a>
+        <a href="settings.html">Settings</a>
+      </nav>
+    </aside>
+
+    <main class="command-main">
+      <header id="admin-overview" class="command-topbar">
+        <div>
+          <h1>Admin Dashboard</h1>
+          <p id="live-status" class="muted">Live city waste data</p>
+        </div>
+        <div class="dash-actions">
+          <span id="user-chip" class="user-chip"></span>
+          <button id="logout-btn" class="btn btn-secondary logout-unified" type="button">Logout</button>
+        </div>
+      </header>
+      <div class="action-row" style="margin-bottom:0.7rem;">
+        <input id="admin-global-search" class="action-select" type="text" placeholder="Search bins, zones, alerts, workers..." />
+      </div>
+
+      <section class="metric-grid">
+        <article class="metric-card"><span><i class="label-icon bi bi-trash3"></i>Total Bins</span><strong
+            id="admin-total-bins">--</strong></article>
+        <article class="metric-card"><span><i class="label-icon bi bi-inbox"></i>Full Bins</span><strong
+            id="admin-full-bins">--</strong></article>
+        <article class="metric-card"><span><i class="label-icon bi bi-exclamation-circle"></i>Critical
+            Bins</span><strong id="admin-critical-now" class="danger">--</strong></article>
+        <article class="metric-card"><span><i class="label-icon bi bi-check2"></i>Cleaned Today</span><strong
+            id="admin-cleaned-today">--</strong></article>
+        <article class="metric-card"><span><i class="label-icon bi bi-diagram-3"></i>Active Zones</span><strong
+            id="admin-active-zones">--</strong></article>
+      </section>
+
+      <section id="admin-analytics" class="score-grid">
+        <article class="score-card">
+          <h3><i class="title-icon bi bi-heart-pulse"></i>City Clean Score</h3>
+          <strong id="admin-city-health">--%</strong>
+          <div class="bar">
+            <div id="admin-city-health-bar"></div>
+          </div>
+        </article>
+        <article class="score-card">
+          <h3><i class="title-icon bi bi-exclamation-triangle"></i>Overflow Risk</h3>
+          <strong id="admin-risk-index">--%</strong>
+          <div class="bar danger">
+            <div id="admin-risk-bar"></div>
+          </div>
+        </article>
+        <article class="score-card">
+          <h3><i class="title-icon bi bi-leaf"></i>Environment Score</h3>
+          <strong id="admin-sustainability">--%</strong>
+          <div class="bar">
+            <div id="admin-sustainability-bar"></div>
+          </div>
+        </article>
+        <article class="score-card">
+          <h3><i class="title-icon bi bi-person-check"></i>Worker Score</h3>
+          <strong id="admin-worker-performance">--%</strong>
+          <div class="bar">
+            <div id="admin-worker-performance-bar"></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="dual-panels">
+        <article class="panel">
+          <h3><i class="title-icon bi bi-graph-up-arrow"></i>Easy Analytics</h3>
+          <div class="simple-analytics-grid">
+            <div class="simple-analytics-item">
+              <span>Most Critical Zone</span>
+              <strong id="admin-ana-most-zone">--</strong>
+              <small id="admin-ana-most-zone-critical" class="muted">--</small>
+            </div>
+            <div class="simple-analytics-item">
+              <span>Bins Need Fast Pickup</span>
+              <strong id="admin-ana-overflow-soon">--</strong>
+              <small class="muted">Overflow in <= 2h</small>
+            </div>
+            <div class="simple-analytics-item">
+              <span>Safe Bins</span>
+              <strong id="admin-ana-safe-bins">--</strong>
+              <small class="muted">Low fill bins</small>
+            </div>
+            <div class="simple-analytics-item">
+              <span>Total Critical Bins</span>
+              <strong id="admin-ana-critical-total">--</strong>
+              <small class="muted">City-wide</small>
+            </div>
+          </div>
+        </article>
+        <article class="panel">
+          <h3><i class="title-icon bi bi-bar-chart-steps"></i>Zone Risk View</h3>
+          <div id="admin-zone-bar-list" class="zone-bar-list"></div>
+        </article>
+      </section>
+
+      <section class="panel" id="admin-critical-section" style="margin-bottom:0.75rem;">
+        <h3><i class="title-icon bi bi-exclamation-diamond"></i>Critical Bins</h3>
+        <ul id="admin-critical-list" class="task-list"></ul>
+      </section>
+
+      <section class="dual-panels">
+        <article id="admin-zones" class="panel">
+          <h3><i class="title-icon bi bi-diagram-3"></i>Zone-wise Bin Count</h3>
+          <ul id="admin-zone-list" class="task-list"></ul>
+        </article>
+
+        <article id="admin-tasks" class="panel">
+          <h3><i class="title-icon bi bi-activity"></i>Prediction</h3>
+          <ul id="admin-prediction-list" class="task-list"></ul>
+          <p class="muted" style="margin-top:0.6rem;">Prediction is ON</p>
+        </article>
+      </section>
+
+      <section class="panel" style="margin-top:0.75rem;">
+        <h3><i class="title-icon bi bi-people"></i>Zone Workforce</h3>
+        <ul id="admin-zone-workforce-list" class="task-list"></ul>
+      </section>
+
+      <section id="admin-remove-bin" class="panel" style="margin-top:0.75rem;">
+        <h3><i class="title-icon bi bi-trash"></i>Remove Bin</h3>
+        <div class="action-row" style="margin-top:0.5rem;">
+          <select id="admin-remove-bin-select" class="action-select" aria-label="Select bin to remove">
+            <option value="">Select Bin</option>
+          </select>
+          <button id="admin-remove-bin-btn" class="btn btn-secondary" type="button">Remove Bin</button>
+        </div>
+        <p id="admin-remove-bin-status" class="action-message" aria-live="polite"></p>
+      </section>
+
+      <section class="panel" style="margin-top:0.75rem;">
+        <h3><i class="title-icon bi bi-people"></i>All Workers</h3>
+        <div class="action-row" style="margin-bottom:0.6rem;">
+          <input id="admin-worker-account-search" class="action-select" type="text" placeholder="Search by name or email..." />
+        </div>
+        <ul id="admin-worker-account-list" class="task-list">
+          <li>No worker accounts found.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="shared.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SilentStorm | Worker Summary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="styles.css?v=20260226-1" />
+</head>
+<body class="worker-command v2">
+  <div class="worker-shell">
+    <aside class="worker-sidebar">
+      <div class="brand-block"><h2 class="worker-brand"><i class="bi bi-trash3"></i> SilentStorm</h2><p class="worker-sub">Worker Panel</p></div>
+      <div class="worker-profile"><div class="avatar-dot"><i class="bi bi-person"></i></div><div><p id="user-chip" class="worker-name">Worker</p><p id="worker-route" class="worker-id">Worker ID: WR-000</p></div></div>
+      <nav class="worker-nav">
+        <a href="worker-tasks.html"><i class="bi bi-check2-square"></i> Assigned Tasks</a>
+        <a href="worker-map.html"><i class="bi bi-geo-alt"></i> Map</a>
+        <a href="worker-updates.html"><i class="bi bi-clock-history"></i> Updates</a>
+        <a class="active" href="worker-summary.html"><i class="bi bi-bar-chart"></i> Summary</a>
+        <a href="settings.html"><i class="bi bi-gear"></i> Settings</a>
+      </nav>
+    </aside>
+    <main class="worker-main">
+      <header class="worker-topbar">
+        <button class="worker-chip"><i class="bi bi-bar-chart"></i> Summary</button>
+        <div class="worker-top-user"><div class="avatar-dot sm"><i class="bi bi-person"></i></div><div><p class="worker-name" id="worker-top-name">Worker</p><p class="worker-id" id="worker-top-id">Worker ID: WR-017</p></div><span class="duty-pill"><i class="bi bi-check2-circle"></i> On Duty</span><span id="live-status" class="worker-id">Live summary</span><button id="logout-btn" class="btn btn-secondary logout-unified" type="button">Logout</button></div>
+      </header>
+      <section id="worker-performance" class="panel worker-summary">
+        <h3>Today's Work Summary</h3>
+        <div class="kpis">
+          <div><span>Bins Collected</span><strong id="worker-completed">--</strong></div>
+          <div><span>Distance Covered</span><strong>5.3 km</strong></div>
+          <div><span>Completion Rate</span><strong id="worker-summary-rate">--%</strong></div>
+          <div><span>Pending</span><strong id="worker-pending">--</strong></div>
+          <div><span>Total Assigned</span><strong id="worker-assigned">--</strong></div>
+          <div><span>ETA End</span><strong id="worker-eta">--</strong></div>
+        </div>
+      </section>
+      <section id="worker-analytics" class="panel worker-summary">
+        <h3>Easy Analytics</h3>
+        <div class="kpis">
+          <div><span>Urgent Bins</span><strong id="worker-ana-urgent">--</strong></div>
+          <div><span>Bins Left</span><strong id="worker-ana-left">--</strong></div>
+          <div><span>Inside Zones</span><strong id="worker-ana-inside">--</strong></div>
+          <div><span>Nearest Bin</span><strong id="worker-ana-nearest">--</strong></div>
+          <div><span>Next Overflow</span><strong id="worker-ana-overflow">--</strong></div>
+          <div><span>Work Done</span><strong id="worker-ana-progress">--%</strong></div>
+        </div>
+        <ul id="worker-zone-load-list" class="task-list" style="margin-top:0.65rem;"></ul>
+      </section>
+    </main>
+  </div>
+  <script src="shared.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

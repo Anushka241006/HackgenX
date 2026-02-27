@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SilentStorm | Worker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="styles.css?v=20260226-1" />
+</head>
+
+<body class="worker-command v2">
+  <div class="worker-shell">
+    <aside class="worker-sidebar">
+      <div class="brand-block">
+        <h2 class="worker-brand"><i class="bi bi-trash3"></i> SilentStorm</h2>
+        <p class="worker-sub">Worker Panel</p>
+      </div>
+
+      <div class="worker-profile">
+        <div class="avatar-dot"><i class="bi bi-person"></i></div>
+        <div>
+          <p id="user-chip" class="worker-name">Worker</p>
+          <p id="worker-route" class="worker-id">Worker ID: WR-000</p>
+        </div>
+      </div>
+
+      <nav class="worker-nav">
+        <a href="worker-tasks.html"><i class="bi bi-check2-square"></i> Assigned Tasks</a>
+        <a href="worker-map.html"><i class="bi bi-geo-alt"></i> Map</a>
+        <a href="worker-updates.html"><i class="bi bi-clock-history"></i> Updates</a>
+        <a href="worker-summary.html"><i class="bi bi-bar-chart"></i> Summary</a>
+        <a href="settings.html"><i class="bi bi-gear"></i> Settings</a>
+      </nav>
+
+    </aside>
+
+    <main class="worker-main">
+      <header id="worker-home" class="worker-topbar">
+        <button class="worker-chip"><i class="bi bi-gear"></i> Dashboard</button>
+
+        <div class="worker-top-user">
+          <div class="avatar-dot sm"><i class="bi bi-person"></i></div>
+          <div>
+            <p class="worker-name" id="worker-top-name">Worker</p>
+            <p class="worker-id" id="worker-top-id">Worker ID: WR-017</p>
+          </div>
+          <span class="duty-pill"><i class="bi bi-check2-circle"></i> On Duty</span>
+          <span id="live-status" class="worker-id">8:00 AM - 3:00 PM</span>
+          <i class="bi bi-bell"></i>
+          <button id="logout-btn" class="btn btn-secondary logout-unified" type="button">Logout</button>
+        </div>
+      </header>
+
+      <section class="worker-metric-grid">
+        <article class="metric-card tint-red">
+          <div class="metric-top">
+            <i class="label-icon bi bi-exclamation-square"></i>
+            <strong id="worker-urgent">--</strong>
+          </div>
+          <span class="metric-label">Urgent Collections</span>
+        </article>
+        <article class="metric-card tint-gold">
+          <div class="metric-top">
+            <i class="label-icon bi bi-trash"></i>
+            <strong id="worker-assigned-metric">--</strong>
+          </div>
+          <span class="metric-label">Assigned Bins</span>
+        </article>
+        <article class="metric-card tint-green">
+          <div class="metric-top">
+            <i class="label-icon bi bi-envelope-check"></i>
+            <strong id="worker-collected-metric">--</strong>
+          </div>
+          <span class="metric-label">Collected Today</span>
+        </article>
+        <article class="metric-card tint-blue">
+          <div class="metric-top">
+            <i class="label-icon bi bi-arrow-repeat"></i>
+            <strong id="worker-completion-metric">--%</strong>
+          </div>
+          <span class="metric-label">Completion Rate</span>
+        </article>
+        <article class="metric-card tint-pink">
+          <div class="metric-top">
+            <i class="label-icon bi bi-bell"></i>
+            <strong id="worker-check-metric">--</strong>
+          </div>
+          <span class="metric-label">Alerts</span>
+        </article>
+      </section>
+
+      <section class="worker-content-grid">
+        <div class="worker-left-stack">
+          <section id="worker-performance" class="panel worker-summary">
+            <h3>Today's Work Summary</h3>
+            <div class="kpis">
+              <div><span>Bins Collected</span><strong id="worker-completed">--</strong></div>
+              <div><span>Distance Covered</span><strong>5.3 km</strong></div>
+              <div><span>Completion Rate</span><strong id="worker-summary-rate">--%</strong></div>
+              <div><span>Pending</span><strong id="worker-pending">--</strong></div>
+              <div><span>Total Assigned</span><strong id="worker-assigned">--</strong></div>
+              <div><span>ETA End</span><strong id="worker-eta">--</strong></div>
+            </div>
+          </section>
+
+          <section id="worker-analytics" class="panel worker-summary">
+            <h3>Easy Analytics</h3>
+            <div class="kpis">
+              <div><span>Urgent Bins</span><strong id="worker-ana-urgent">--</strong></div>
+              <div><span>Bins Left</span><strong id="worker-ana-left">--</strong></div>
+              <div><span>Inside Zones</span><strong id="worker-ana-inside">--</strong></div>
+              <div><span>Nearest Bin</span><strong id="worker-ana-nearest">--</strong></div>
+              <div><span>Next Overflow</span><strong id="worker-ana-overflow">--</strong></div>
+              <div><span>Work Done</span><strong id="worker-ana-progress">--%</strong></div>
+            </div>
+            <ul id="worker-zone-load-list" class="task-list" style="margin-top:0.65rem;"></ul>
+          </section>
+        </div>
+
+        <aside class="worker-side-stack">
+          <article id="worker-tasks" class="panel">
+            <h3><i class="title-icon bi bi-stars"></i>Recommended Bins</h3>
+            <ul id="worker-recommend-list" class="task-list"></ul>
+          </article>
+
+          <article id="worker-history" class="panel">
+            <h3><i class="title-icon bi bi-list-check"></i>Assigned Work</h3>
+            <div class="action-row" style="margin-bottom:0.6rem;">
+              <input id="worker-task-search" class="action-select" type="text" placeholder="Search bin or location..." />
+            </div>
+            <div class="table-wrap">
+              <table class="worker-task-table">
+                <thead>
+                  <tr>
+                    <th>Bin ID</th>
+                    <th>Location</th>
+                    <th>Fill</th>
+                    <th>Priority</th>
+                    <th>Overflow In</th>
+                    <th>Completion</th>
+                  </tr>
+                </thead>
+                <tbody id="worker-pickup-table-body"></tbody>
+              </table>
+            </div>
+
+            <ul id="worker-pickup-list" class="task-list hidden-list"></ul>
+            <div class="action-row" style="margin-top:0.8rem;">
+              <select id="action-bin-select" class="action-select" aria-label="Select bin for action">
+                <option value="">Select Bin</option>
+              </select>
+              <button id="start-navigation-btn" class="btn btn-secondary" type="button">Navigate</button>
+              <button id="sync-status-btn" class="btn btn-secondary" type="button">Sync Status</button>
+              <button id="report-issue-btn" class="btn btn-secondary" type="button">Report</button>
+            </div>
+            <p id="action-status" class="action-message" aria-live="polite"></p>
+          </article>
+
+          <article class="panel">
+            <h3><i class="title-icon bi bi-clock-history"></i>Recent Updates</h3>
+            <ul id="worker-recent-list" class="task-list"></ul>
+          </article>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="shared.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+
+</html>

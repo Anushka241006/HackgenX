@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SilentStorm | Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="styles.css?v=20260226-1" />
+</head>
+
+<body class="settings-page">
+  <main class="settings-wrap">
+    <header class="settings-head panel">
+      <div>
+        <h1>Settings</h1>
+        <p class="muted">Update your profile and security.</p>
+      </div>
+      <div class="action-row" style="margin-top:0;">
+        <a id="settings-back-link" href="index.html" class="btn btn-secondary">Back to Dashboard</a>
+        <button id="settings-logout-btn" class="btn btn-secondary" type="button">Logout</button>
+      </div>
+    </header>
+
+    <section class="panel settings-section">
+      <h3><i class="bi bi-person-fill"></i> Profile Settings</h3>
+      <div class="settings-profile-grid">
+        <div class="settings-avatar" id="settings-avatar">--</div>
+        <div class="settings-form-grid">
+          <label>Full Name</label>
+          <input id="settings-name" class="action-select" type="text" placeholder="Enter full name" />
+          <label>Email</label>
+          <input id="settings-email" class="action-select" type="email" disabled />
+          <label>Mobile Number</label>
+          <input id="settings-phone" class="action-select" type="text" placeholder="Enter mobile number" />
+          <button id="settings-profile-save" class="btn btn-primary" type="button">Save Profile</button>
+        </div>
+      </div>
+      <p id="settings-profile-msg" class="action-message" aria-live="polite"></p>
+    </section>
+
+    <section class="panel settings-section">
+      <h3><i class="bi bi-shield-lock-fill"></i> Security Settings</h3>
+      <div class="settings-form-grid">
+        <label>Current Password</label>
+        <input id="settings-current-pass" class="action-select" type="password" placeholder="Enter current password" />
+        <div class="settings-pass-row">
+          <div>
+            <label>New Password</label>
+            <input id="settings-new-pass" class="action-select" type="password" placeholder="Enter new password" />
+          </div>
+          <div>
+            <label>Confirm Password</label>
+            <input id="settings-confirm-pass" class="action-select" type="password"
+              placeholder="Confirm new password" />
+          </div>
+        </div>
+        <button id="settings-pass-save" class="btn btn-primary" type="button">Change Password</button>
+      </div>
+      <p id="settings-pass-msg" class="action-message" aria-live="polite"></p>
+    </section>
+
+    <section class="panel settings-section">
+      <h3><i class="bi bi-info-circle-fill"></i> About</h3>
+      <div class="settings-about-row"><span>Application</span><strong>SilentStorm - Smart Waste Management</strong>
+      </div>
+      <div class="settings-about-row"><span>Version</span><strong>v2.1.0</strong></div>
+      <div class="settings-about-row"><span>Last Updated</span><strong>February 26, 2026</strong></div>
+    </section>
+  </main>
+
+  <script src="shared.js"></script>
+  <script src="settings.js"></script>
+</body>
+
+</html>

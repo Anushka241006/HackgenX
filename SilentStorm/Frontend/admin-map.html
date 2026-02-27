@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SilentStorm | Admin Map</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="styles.css?v=20260226-1" />
+</head>
+<body class="admin-command">
+  <div class="command-shell">
+    <aside class="command-sidebar">
+      <h2 class="command-brand"><i class="bi bi-trash3"></i> SilentStorm</h2>
+      <p class="command-sub">Admin Panel</p>
+      <nav class="command-nav">
+        <a class="active" href="admin-map.html">Map</a>
+        <a href="admin-workers.html">Workers</a>
+        <a href="admin-tasks.html">Tasks</a>
+        <a href="admin-remove-bin.html">Remove Bin</a>
+        <a href="admin-zones.html">Zones</a>
+        <a href="admin-stats.html">Statistics</a>
+        <a href="settings.html">Settings</a>
+      </nav>
+    </aside>
+
+    <main class="command-main">
+      <header class="command-topbar">
+        <div>
+          <h1>Admin Map Monitor</h1>
+          <p id="live-status" class="muted">Live city waste map</p>
+        </div>
+        <div class="dash-actions">
+          <span id="user-chip" class="user-chip"></span>
+          <a class="btn btn-secondary" href="admin-map.html">Back</a>
+          <button id="logout-btn" class="btn btn-secondary logout-unified" type="button">Logout</button>
+        </div>
+      </header>
+
+      <section class="map-page-grid">
+        <article class="panel">
+          <h3><i class="title-icon bi bi-geo-alt"></i>Live Bin Map</h3>
+          <div id="admin-map" class="admin-map" aria-label="Live bin map"></div>
+          <div class="heat-legend">
+            <span><i class="dot heat-low"></i> Green: Low overflow risk</span>
+            <span><i class="dot heat-mid"></i> Yellow: Medium risk</span>
+            <span><i class="dot heat-high"></i> Orange: High risk</span>
+            <span><i class="dot heat-critical"></i> Red: Very high / urgent</span>
+          </div>
+          <div class="map-trend-wrap">
+            <h4 id="admin-map-trend-title">Bin Trend (select a bin)</h4>
+            <p id="admin-map-trend-meta" class="muted">Click any bin dot to see fill trend.</p>
+            <div id="admin-map-trend-chart" class="simple-chart"></div>
+          </div>
+        </article>
+        <article class="panel map-info-panel">
+          <h3><i class="title-icon bi bi-info-circle"></i>Bin Details</h3>
+          <div id="admin-map-bin-info" class="task-list">
+            <li>Click a bin marker to view details.</li>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+  <script src="shared.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

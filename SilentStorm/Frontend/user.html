@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SilentStorm | Citizen Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="styles.css?v=20260226-1" />
+</head>
+
+<body class="user-command">
+  <header class="user-head">
+    <div class="user-brand">
+      <span class="brand-icon"><i class="bi bi-trash3"></i></span>
+      <strong>SilentStorm</strong>
+    </div>
+    <div class="user-pill">
+      <i class="bi bi-person-circle"></i>
+      <span id="user-name">User</span>
+      <span class="sep">|</span>
+      <span id="user-area">Area</span>
+      <span id="live-status" class="live-dot">Live</span>
+      <a href="settings.html" class="btn btn-secondary" style="padding:0.35rem 0.75rem;">Settings</a>
+      <button id="logout-btn" class="btn btn-secondary logout-unified" type="button">Logout</button>
+    </div>
+  </header>
+
+  <main class="user-main">
+    <section class="user-layout">
+      <div class="user-left">
+        <article class="panel user-map-panel">
+          <h3>Nearby Smart Bins</h3>
+          <div id="user-map" class="admin-map"></div>
+        </article>
+
+        <article class="panel user-report-panel">
+          <h3><i class="bi bi-bell-fill"></i> Report Issue</h3>
+          <div class="quick-report-row">
+            <button class="quick-report-btn overflow" type="button" data-quick-issue="Overflowing Bin">
+              <i class="bi bi-exclamation-octagon-fill"></i> Report Overflow
+            </button>
+            <button class="quick-report-btn garbage" type="button" data-quick-issue="Garbage on Road">
+              <i class="bi bi-trash3-fill"></i> Report Garbage
+            </button>
+          </div>
+          <div class="issue-advanced">
+            <select id="issue-type" class="action-select">
+              <option value="Overflowing Bin">Overflowing Bin</option>
+              <option value="Garbage on Road">Garbage on Road</option>
+              <option value="Damaged Bin">Damaged Bin</option>
+            </select>
+            <select id="issue-bin-code" class="action-select">
+              <option value="">Related Bin (Optional)</option>
+            </select>
+            <input id="issue-image" class="action-select" type="text" placeholder="Image URL (optional)" />
+            <input id="issue-description" class="action-select" type="text" placeholder="Describe issue..." />
+            <button id="report-issue-btn" class="btn btn-primary" type="button">Submit</button>
+          </div>
+          <p id="user-action-status" class="action-message" aria-live="polite"></p>
+        </article>
+      </div>
+
+      <aside class="user-right">
+        <article class="panel user-clean-card">
+          <h3>Area Cleanliness</h3>
+          <p class="clean-score" id="clean-score">--%</p>
+          <p class="clean-note">Your city is clean <i class="bi bi-heart-fill"></i></p>
+          <p class="muted">Waste Level: <span id="waste-level">--</span></p>
+        </article>
+
+        <article class="panel">
+          <h3>Bin Status</h3>
+          <ul id="user-bin-status-list" class="status-list"></ul>
+          <table class="hidden-table">
+            <tbody id="user-bin-table-body"></tbody>
+          </table>
+        </article>
+
+        <article class="panel">
+          <h3>Notifications</h3>
+          <ul id="user-notifications" class="status-list notify-list"></ul>
+        </article>
+      </aside>
+    </section>
+
+    <section class="panel user-bottom-panel">
+      <h3><i class="bi bi-clock-history"></i> Complaint History</h3>
+      <div class="action-row" style="margin-bottom:0.6rem;">
+        <input id="user-complaint-search" class="action-select" type="text" placeholder="Search complaint id, type or status..." />
+      </div>
+      <div class="table-wrap">
+        <table class="worker-task-table">
+          <thead>
+            <tr>
+              <th>Complaint ID</th>
+              <th>Issue Type</th>
+              <th>Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="user-complaints-body"></tbody>
+        </table>
+      </div>
+      <p class="user-meta">
+        User ID: <span id="user-id">--</span> |
+        Contact: <span id="user-contact">--</span>
+      </p>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="shared.js"></script>
+  <script src="user.js"></script>
+</body>
+
+</html>

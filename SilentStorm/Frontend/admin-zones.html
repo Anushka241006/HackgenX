@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SilentStorm | Admin Zones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="styles.css?v=20260226-1" />
+</head>
+<body class="admin-command">
+  <div class="command-shell">
+    <aside class="command-sidebar">
+      <h2 class="command-brand"><i class="bi bi-trash3"></i> SilentStorm</h2>
+      <p class="command-sub">Admin Panel</p>
+      <nav class="command-nav">
+        <a href="admin-map.html">Map</a>
+        <a href="admin-workers.html">Workers</a>
+        <a href="admin-tasks.html">Tasks</a>
+        <a href="admin-remove-bin.html">Remove Bin</a>
+        <a class="active" href="admin-zones.html">Zones</a>
+        <a href="admin-stats.html">Statistics</a>
+        <a href="settings.html">Settings</a>
+      </nav>
+    </aside>
+    <main class="command-main">
+      <header class="command-topbar">
+        <div><h1>Zone Insights</h1><p id="live-status" class="muted">Zone-wise bin and risk view</p></div>
+        <div class="dash-actions"><span id="user-chip" class="user-chip"></span><button id="logout-btn" class="btn btn-secondary logout-unified" type="button">Logout</button></div>
+      </header>
+      <section class="dual-panels">
+        <article class="panel">
+          <h3><i class="title-icon bi bi-people"></i>Zone Workforce</h3>
+          <div class="action-row" style="margin-bottom:0.6rem;">
+            <input id="admin-zone-search" class="action-select" type="text" placeholder="Search zone..." />
+          </div>
+          <ul id="admin-zone-workforce-list" class="task-list"></ul>
+        </article>
+        <article class="panel">
+          <h3><i class="title-icon bi bi-bar-chart-steps"></i>Zone Risk View</h3>
+          <div id="admin-zone-bar-list" class="zone-bar-list"></div>
+          <p class="muted" style="margin-top:0.6rem;">Shows how many bins are critical in each zone (critical bins / total bins).</p>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="shared.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
